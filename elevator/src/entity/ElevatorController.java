@@ -19,4 +19,18 @@ public class ElevatorController {
     public int getElevatorId(){
         return this.elevator.getId();
     }
+
+    public Elevator getElevatorStatus() {
+        return elevator;
+    }
+
+    public void  getDirectionOfMovement(){
+        
+    }
+
+    public void addRequest(){
+        
+    }
+
+    
 }

@@ -1,15 +1,19 @@
 package services;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import entity.ElevatorController;
+import entity.Request;
 import interfaces.ElevatorAllocator;
-import interfaces.Request;
+import java.util.List;
 
 public class NearestElevatorAllocator implements ElevatorAllocator {
 
-    List<ElevatorController> controllers = new ArrayList<>();
+    List<ElevatorController> controllers ;
+
+    public NearestElevatorAllocator(List<ElevatorController> controllers) {
+        this.controllers = controllers;
+    }
+
+    
     
     @Override 
     public ElevatorController allocate(Request request){
