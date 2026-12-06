@@ -18,6 +18,14 @@ ElevatorAllocator – The selection strategy
 Its responsibility is to decide which elevator should serve a request.
 
 
+
+what is pending in this project ?
+1. Internal requests not implemented 
+2. More ElevatorAllocator algorithms should be implemented
+3. Use factory design pattern for choosing the allocation algorithm at runtime. 
+4. Implement Unit and Integration tests. 
+
+
 1. External request – Someone outside the elevator wants to use it
 
 2. Internal request – Someone inside the elevator wants to go somewhere
