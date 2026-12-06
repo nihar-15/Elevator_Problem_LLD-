@@ -1,7 +1,7 @@
-package enums ; 
+package enums;
 
-public enum Direction{
-    UP , 
-    DOWN, 
-    IDLE, 
-};
+public enum Direction {
+    UP,
+    DOWN,
+    IDLE
+}

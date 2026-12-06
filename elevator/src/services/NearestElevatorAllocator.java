@@ -2,30 +2,46 @@ package services;
 
 import entity.ElevatorController;
 import entity.Request;
+import enums.ElevatorStatus;
 import interfaces.ElevatorAllocator;
 import java.util.List;
 
 public class NearestElevatorAllocator implements ElevatorAllocator {
 
-    List<ElevatorController> controllers ;
+    private final List<ElevatorController> controllers;
 
-    public NearestElevatorAllocator(List<ElevatorController> controllers) {
+    public NearestElevatorAllocator(
+            List<ElevatorController> controllers) {
+
         this.controllers = controllers;
     }
 
-    
-    
-    @Override 
-    public ElevatorController allocate(Request request){
-        int floor = request.getFloor();
-        int nearestElevatorId = 1000 ;
-        ElevatorController controller = controllers.get(0);
-        for(ElevatorController ele : controllers){
-                if(Math.abs(ele.getFloor() - floor) < nearestElevatorId){
-                    nearestElevatorId = ele.getElevatorId();
-                    controller = ele;
-                }
+    @Override
+    public ElevatorController allocate(Request request) {
+
+        ElevatorController nearestController = null;
+
+        int minimumDistance = Integer.MAX_VALUE;
+
+        for (ElevatorController controller : controllers) {
+
+            if (controller.getElevatorStatus().getStatus()
+                    == ElevatorStatus.OUT_OF_SERVICE) {
+                continue;
+            }
+
+            int distance = Math.abs(
+                controller.getFloor() - request.getFloor()
+            );
+
+            if (distance < minimumDistance) {
+
+                minimumDistance = distance;
+
+                nearestController = controller;
+            }
         }
-     return controller;
+
+        return nearestController;
     }
 }

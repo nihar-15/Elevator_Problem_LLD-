@@ -1,7 +1,7 @@
 package enums;
 
 public enum ElevatorStatus {
-    IDLE, 
-    MOVING, 
+    IDLE,
+    MOVING,
     OUT_OF_SERVICE
-};
+}
