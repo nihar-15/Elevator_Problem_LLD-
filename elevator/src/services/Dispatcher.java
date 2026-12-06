@@ -23,6 +23,8 @@ public class Dispatcher {
 
     public Optional<ElevatorController> serveRequest(Request request) {
          ElevatorController controller = allocator.allocate(request);
+         controller.addRequest(request);
          return Optional.ofNullable(controller);
     }
+
 }
